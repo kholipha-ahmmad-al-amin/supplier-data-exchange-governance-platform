@@ -1,0 +1,1 @@
+import express from 'express';import{createRegistry}from'./domain.mjs';const r=createRegistry(),a=express();a.use(express.json());a.get('/health',(_,s)=>s.json({status:'ok',service:'supplier-data-exchange-governance',exchanges:r.count()}));a.post('/exchanges',(x,s)=>s.json(r.request(x.body)));a.listen(Number(process.env.EXCHANGE_PORT||29800),'0.0.0.0');

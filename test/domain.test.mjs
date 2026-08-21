@@ -1,0 +1,1 @@
+import{it,expect}from'vitest';import{createRegistry}from'../domain.mjs';it('approves and transfers an exchange',()=>{const r=createRegistry();r.request({id:'DEX-404'});r.approve('DEX-404');expect(r.transfer('DEX-404').state).toBe('transferred')});
